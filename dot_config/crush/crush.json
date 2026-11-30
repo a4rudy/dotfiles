@@ -1,0 +1,11 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "^(edit|write|multiedit)$",
+        "command": "sh -c 'hunk session reload --repo \"$CRUSH_CWD\" -- diff >/dev/null 2>&1 || true'",
+        "timeout": 10
+      }
+    ]
+  }
+}
