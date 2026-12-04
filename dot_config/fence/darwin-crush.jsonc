@@ -5,7 +5,7 @@
     "allowRead": [
       ".",
       // User configuration directories.
-      "~/.config*",
+      "~/.config/**",
       "~/.local/share/crush",
       "~/go",
       "~/.gitconfig",
@@ -20,7 +20,7 @@
       "/etc/hosts",
       "/private/etc/hosts"
     ],
-    "allowWrite": ["."]
+    "allowWrite": [".", "~/Library/Caches/go-build"]
   },
   "network": {
     "allowedDomains": [
