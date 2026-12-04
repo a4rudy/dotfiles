@@ -7,22 +7,32 @@
       // Crush global configuration and runtime state.
       "~/.config/crush",
       "~/.local/share/crush",
+      // Allow library access.
+      "/usr/local",
+      "/usr/share",
+      "/opt/homebrew",
+      "/System/Library",
+      "/System/Volumes",
+      "/tmp",
       // macOS hosts file and its resolved target, required for localhost proxy lookup.
       "/etc/hosts",
-      "/private/etc/hosts",
-      // Homebrew PCRE2 shared library required by ripgrep.
-      "/opt/homebrew/Cellar/pcre2/*/lib/libpcre2-*.dylib",
-      "/usr/local/Cellar/pcre2/*/lib/libpcre2-*.dylib",
-      // Hunk review skill installed by Homebrew.
-      "/opt/homebrew/Cellar/hunk/*/libexec/skills/hunk-review/SKILL.md",
-      "/usr/local/Cellar/hunk/*/libexec/skills/hunk-review/SKILL.md"
+      "/private/etc/hosts"
     ],
     "allowWrite": ["."]
   },
   "network": {
     "allowedDomains": [
       "api.openai.com",
-      "chatgpt.com"
+      "chatgpt.com",
+      "raw.gitmirror.com",
+      "raw.githubusercontent.com",
+      "api.github.com",
+      "github.com",
+      "pkg.go.dev",
+      "proxy.golang.org",
+      "lite.duckduckgo.com",
+      "www.bing.com",
+      "api.bing.com"
     ],
     "allowUnixSockets": ["~/.config/herdr/herdr.sock"]
   }
