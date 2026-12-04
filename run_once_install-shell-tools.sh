@@ -105,4 +105,15 @@ if command -v herdr >/dev/null 2>&1; then
   herdr plugin install cloudmanic/herdr-plus --yes
 fi
 
+if command -v hunk >/dev/null 2>&1; then
+  hunk_skill_path="$(hunk skill path hunk-review)"
+  if [ -f "$hunk_skill_path" ]; then
+    skill_link="$HOME/.config/crush/skills/hunk-review/SKILL.md"
+    mkdir -p "$(dirname "$skill_link")"
+    ln -sf "$hunk_skill_path" "$skill_link"
+  else
+    echo "Hunk review skill not found: $hunk_skill_path" >&2
+  fi
+fi
+
 echo "done: shell tools ready (glow, starship, fzf, zsh plugins, herdr)"

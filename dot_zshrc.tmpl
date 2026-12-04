@@ -55,6 +55,7 @@ fence() {
   print -r -- "|                       FENCE                      |"
   print -r -- "+--------------------------------------------------+"
   print -r -- "|  command  $display_command"
+  [[ -n "$config_path" ]] && print -r -- "|  config   $config_path"
   print -r -- "|  log      $log_file"
   print -r -- "+--------------------------------------------------+"
 
