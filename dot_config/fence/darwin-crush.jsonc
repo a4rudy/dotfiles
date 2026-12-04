@@ -4,9 +4,11 @@
     "strictDenyRead": true,
     "allowRead": [
       ".",
-      // Crush global configuration and runtime state.
-      "~/.config/crush",
+      // User configuration directories.
+      "~/.config*",
       "~/.local/share/crush",
+      "~/go",
+      "~/.gitconfig",
       // Allow library access.
       "/usr/local",
       "/usr/share",
