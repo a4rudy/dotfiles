@@ -1,0 +1,29 @@
+{
+  "$schema": "https://raw.githubusercontent.com/fencesandbox/fence/main/docs/schema/fence.schema.json",
+  "filesystem": {
+    "strictDenyRead": true,
+    "allowRead": [
+      ".",
+      // Crush global configuration and runtime state.
+      "~/.config/crush",
+      "~/.local/share/crush",
+      // macOS hosts file and its resolved target, required for localhost proxy lookup.
+      "/etc/hosts",
+      "/private/etc/hosts",
+      // Homebrew PCRE2 shared library required by ripgrep.
+      "/opt/homebrew/Cellar/pcre2/*/lib/libpcre2-*.dylib",
+      "/usr/local/Cellar/pcre2/*/lib/libpcre2-*.dylib",
+      // Hunk review skill installed by Homebrew.
+      "/opt/homebrew/Cellar/hunk/*/libexec/skills/hunk-review/SKILL.md",
+      "/usr/local/Cellar/hunk/*/libexec/skills/hunk-review/SKILL.md"
+    ],
+    "allowWrite": ["."]
+  },
+  "network": {
+    "allowedDomains": [
+      "api.openai.com",
+      "chatgpt.com"
+    ],
+    "allowUnixSockets": ["~/.config/herdr/herdr.sock"]
+  }
+}
