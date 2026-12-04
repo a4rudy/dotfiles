@@ -7,8 +7,10 @@
       // User configuration directories.
       "~/.config/**",
       "~/.local/share/crush",
-      "~/go",
       "~/.gitconfig",
+      // Go libraries and build cache.
+      "~/go",
+      "~/Library/Caches/go-build",
       // Allow library access.
       "/usr/local",
       "/usr/share",
@@ -20,7 +22,8 @@
       "/etc/hosts",
       "/private/etc/hosts"
     ],
-    "allowWrite": [".", "~/Library/Caches/go-build"]
+    // Go libraries and build cache.
+    "allowWrite": [".", "~/go", "~/Library/Caches/go-build"]
   },
   "network": {
     "allowedDomains": [
@@ -30,6 +33,9 @@
       "raw.githubusercontent.com",
       "api.github.com",
       "github.com",
+      "*.golang.org",
+      "golang.org",
+      "www.google.com",
       "pkg.go.dev",
       "proxy.golang.org",
       "lite.duckduckgo.com",
