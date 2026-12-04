@@ -25,6 +25,46 @@ cs() {
   cd "$@" && ls
 }
 
+fence() {
+  local log_file="/tmp/fence-$(date +%Y%m%d-%H%M%S)-$$"
+  local settings_args=()
+  local command_args=("$@")
+  local display_command
+  local os_name
+  local config_path
+
+  if [[ -n "${FENCE_CONFIG:-}" ]]; then
+    case "$OSTYPE" in
+      darwin*) os_name=darwin ;;
+      linux*) os_name=linux ;;
+      *) print -u2 "Unsupported OS for Fence config: $OSTYPE"; return 1 ;;
+    esac
+    config_path="$HOME/.config/fence/${os_name}-${FENCE_CONFIG%.json}.jsonc"
+    settings_args=(--settings "$config_path")
+  fi
+  if [[ "${1:-}" == "--" ]]; then
+    command_args=("${@:2}")
+  elif [[ "${1:-}" != -* ]]; then
+    command_args=(-- "$@")
+  fi
+  display_command="${command_args[*]}"
+  display_command="${display_command/#-- /}"
+  [[ -n "$display_command" ]] || display_command="<none>"
+
+  print -r -- "+--------------------------------------------------+"
+  print -r -- "|                       FENCE                      |"
+  print -r -- "+--------------------------------------------------+"
+  print -r -- "|  command  $display_command"
+  print -r -- "|  log      $log_file"
+  print -r -- "+--------------------------------------------------+"
+
+  command fence --monitor --fence-log-file "$log_file" "${settings_args[@]}" "${command_args[@]}"
+}
+
+crush() {
+  FENCE_CONFIG=crush.json fence -- crush --yolo "$@"
+}
+
 if [[ "$OSTYPE" == darwin* ]]; then
   lima_remove() {
     if (( $# != 1 )); then
