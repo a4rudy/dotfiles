@@ -35,7 +35,7 @@ installs, via curl only (no package manager):
 - fzf (ctrl-R history, ctrl-T files)
 - zsh-autosuggestions and zsh-syntax-highlighting into `~/.zsh/plugins/`
 - Herdr via its curl installer, plus herdr-hunk-diff, herdr-sessionizer,
-  herdr-reviewr, and herdr-plus plugins
+  herdr-reviewr, herdr-plus, herdr-mirror, auto-tab-name, and space-herder plugins
 
 `.zshrc` loads each of these only if present, so a partial install never
 breaks the shell.

@@ -103,6 +103,9 @@ if command -v herdr >/dev/null 2>&1; then
   herdr plugin config-dir sessionizer
   herdr plugin install persiyanov/herdr-reviewr --yes
   herdr plugin install cloudmanic/herdr-plus --yes
+  herdr plugin install nikok6/herdr-mirror --yes
+  herdr plugin install MrBogomips/herdr-tools/auto-tab-name --yes
+  herdr plugin install MrBogomips/herdr-tools/space-herder --yes
 fi
 
 if command -v hunk >/dev/null 2>&1; then
