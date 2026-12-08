@@ -14,14 +14,18 @@
     ],
     "allowRead": [
       ".",
+
       // User configuration directories.
       "~/.config/**",
       "~/.ssh/**",
       "~/.local/share/crush/**",
+      "~/.hunk/**",
       "~/.gitconfig",
+
       // Go libraries and build cache.
       "~/go",
       "~/Library/Caches/go-build",
+
       // Allow library access.
       "/usr/local",
       "/usr/share",
@@ -30,31 +34,56 @@
       "/System/Volumes",
       "/usr/bin",
       "/tmp",
+
       // macOS hosts file and its resolved target, required for localhost proxy lookup.
       "/etc/hosts",
-      "/private/etc/hosts"
+      "/private/etc/hosts",
+
+      // Required by the Go runtime
+      "/dev/dtracehelper",
+      "/private/var/db/timezone/**"
     ],
-    // Go libraries and build cache.
-    "allowWrite": [".", "~/go", "~/Library/Caches/go-build", "~/.local/share/crush/**"]
+    "allowWrite": [
+      ".",
+      "/tmp",
+
+      // Go libraries and build cache.
+      "~/go",
+      "~/Library/Caches/go-build",
+
+      // Crush state.
+      "~/.local/share/crush/**"
+    ]
   },
   "network": {
     "allowedDomains": [
-      "api.openai.com",
-      "chatgpt.com",
-      "raw.gitmirror.com",
-      "raw.githubusercontent.com",
-      "api.github.com",
-      "github.com",
+      // Search
+      "*.bing.com",
+      "*.duckduckgo.com",
+      "www.google.com",
+
+      // Golang
       "*.golang.org",
       "golang.org",
-      "www.google.com",
       "pkg.go.dev",
-      "proxy.golang.org",
-      "lite.duckduckgo.com",
-      "www.bing.com",
-      "api.bing.com"
+
+      // ChatGPT
+      "api.openai.com",
+      "chatgpt.com",
+
+      // Github
+      "*.github.com",
+      "github.com",
+      "raw.githubusercontent.com",
+      "raw.gitmirror.com",
+
+      // Crush
+      "hyper.charm.land",
+      "catwalk.charm.land"
     ],
-    "allowUnixSockets": ["~/.config/herdr/herdr.sock"]
+    "allowUnixSockets": ["~/.config/herdr/herdr.sock"],
+    "allowLocalBinding": true,
+    "allowLocalOutbound": true
   },
   "ssh": {
     "allowedHosts": ["*"]
