@@ -2,6 +2,16 @@
   "$schema": "https://raw.githubusercontent.com/fencesandbox/fence/main/docs/schema/fence.schema.json",
   "filesystem": {
     "strictDenyRead": true,
+    "allowExecute": [
+      "~/go/bin/**",
+      "/opt/homebrew/bin/**",
+      "/opt/homebrew/sbin/**",
+      "/usr/local/bin/**",
+      "/usr/bin/**",
+      "/bin/**",
+      "/usr/sbin/**",
+      "/sbin/**"
+    ],
     "allowRead": [
       ".",
       // User configuration directories.
