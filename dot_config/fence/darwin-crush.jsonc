@@ -6,7 +6,8 @@
       ".",
       // User configuration directories.
       "~/.config/**",
-      "~/.local/share/crush",
+      "~/.ssh/**",
+      "~/.local/share/crush/**",
       "~/.gitconfig",
       // Go libraries and build cache.
       "~/go",
@@ -17,13 +18,14 @@
       "/opt/homebrew",
       "/System/Library",
       "/System/Volumes",
+      "/usr/bin",
       "/tmp",
       // macOS hosts file and its resolved target, required for localhost proxy lookup.
       "/etc/hosts",
       "/private/etc/hosts"
     ],
     // Go libraries and build cache.
-    "allowWrite": [".", "~/go", "~/Library/Caches/go-build"]
+    "allowWrite": [".", "~/go", "~/Library/Caches/go-build", "~/.local/share/crush/**"]
   },
   "network": {
     "allowedDomains": [
@@ -43,5 +45,8 @@
       "api.bing.com"
     ],
     "allowUnixSockets": ["~/.config/herdr/herdr.sock"]
+  },
+  "ssh": {
+    "allowedHosts": ["*"]
   }
 }
