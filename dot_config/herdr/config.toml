@@ -1,8 +1,31 @@
 onboarding = false
 [ui.sidebar.spaces]
 rows = [
-  ["state_icon", "workspace"]
+    [
+      "state_icon",
+      { token = "$spc0", fg = "#f38ba8" },
+      { token = "$spc1", fg = "#fab387" },
+      { token = "$spc2", fg = "#f9e2af" },
+      { token = "$spc3", fg = "#a6e3a1" },
+      { token = "$spc4", fg = "#94e2d5" },
+      { token = "$spc5", fg = "#89dceb" },
+      { token = "$spc6", fg = "#89b4fa" },
+      { token = "$spc7", fg = "#b4befe" },
+      { token = "$spc8", fg = "#cba6f7" },
+      { token = "$spc9", fg = "#f5c2e7" },
+      { token = "$spc10", fg = "#f2cdcd" },
+      { token = "$spc11", fg = "#f5e0dc" },
+      { token = "$spc12", fg = "#eba0ac" },
+      { token = "$spc13", fg = "#74c7ec" },
+      { token = "$spc14", fg = "#9399b2" },
+    ]
 ]
+
+[[keys.command]]
+  key = "prefix+shift+s"
+  type = "plugin_action"
+  command = "mrbogomips.space-herder.sort"
+  description = "Sort spaces"
 
 [[keys.command]]
 key = "prefix+f"

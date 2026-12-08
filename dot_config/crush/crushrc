@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+option metrics false
 
 # Clean commits: no 💘 banner, no attribution footer
 option attribution-trailer-style none
