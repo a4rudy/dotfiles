@@ -9,3 +9,5 @@ option attribution-generated-with false
 # .crushrc so they only load where they apply.
 
 option skill-path "$HOME/.config/crush/skills"
+
+mcp add hunk --type stdio --command hunk-mcp --channel true
