@@ -85,7 +85,9 @@
       "hyper.charm.land",
       "catwalk.charm.land"
     ],
-    "allowUnixSockets": ["~/.config/herdr/herdr.sock"],
+    // Every Unix socket under the home directory, e.g. Chunk's per-session
+    // sockets in ~/.chunk/run/*.sock and Herdr's server socket.
+    "allowUnixSockets": ["~"],
     "allowLocalBinding": true,
     "allowLocalOutbound": true
   },
