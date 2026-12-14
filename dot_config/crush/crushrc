@@ -10,4 +10,4 @@ option attribution-generated-with false
 
 option skill-path "$HOME/.config/crush/skills"
 
-mcp add hunk --type stdio --command hunk-mcp --channel true
+mcp add chunk --type stdio --command /Users/rudreshamin/workspace/hangarbay/chunk/tui/dist/chunk --args mcp --channel true

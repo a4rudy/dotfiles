@@ -10,7 +10,9 @@
       "/usr/bin/**",
       "/bin/**",
       "/usr/sbin/**",
-      "/sbin/**"
+      "/sbin/**",
+      "/Applications/Xcode.app/**",
+      "/Library/Developer/**"
     ],
     "allowRead": [
       ".",
@@ -19,7 +21,7 @@
       "~/.config/**",
       "~/.ssh/**",
       "~/.local/share/crush/**",
-      "~/.hunk/**",
+      "~/.chunk/**",
       "~/.gitconfig",
 
       // Go libraries and build cache.
@@ -34,6 +36,8 @@
       "/System/Volumes",
       "/usr/bin",
       "/tmp",
+      "/Applications/Xcode.app/**",
+      "/Library/Developer/**",
 
       // macOS hosts file and its resolved target, required for localhost proxy lookup.
       "/etc/hosts",
@@ -52,7 +56,8 @@
       "~/Library/Caches/go-build",
 
       // Crush state.
-      "~/.local/share/crush/**"
+      "~/.local/share/crush/**",
+      "~/.chunk/**"
     ]
   },
   "network": {
