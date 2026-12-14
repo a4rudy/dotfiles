@@ -17,12 +17,9 @@
     "allowRead": [
       ".",
 
-      // User configuration directories.
-      "~/.config/**",
-      "~/.ssh/**",
-      "~/.local/share/crush/**",
-      "~/.chunk/**",
-      "~/.gitconfig",
+      // All hidden files and directories in the home directory.
+      "~/.*",
+      "~/.*/**",
 
       // Go libraries and build cache.
       "~/go",
@@ -45,6 +42,8 @@
 
       // Required by the Go runtime
       "/dev/dtracehelper",
+      "/dev/random",
+      "/dev/urandom",
       "/private/var/db/timezone/**"
     ],
     "allowWrite": [
@@ -55,9 +54,9 @@
       "~/go",
       "~/Library/Caches/go-build",
 
-      // Crush state.
-      "~/.local/share/crush/**",
-      "~/.chunk/**"
+      // All hidden files and directories in the home directory.
+      "~/.*",
+      "~/.*/**"
     ]
   },
   "network": {
