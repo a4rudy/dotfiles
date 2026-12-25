@@ -1,4 +1,10 @@
 onboarding = false
+[keys]
+switch_tab = ["prefix+1..9", "cmd+1..9"]
+
+[ui]
+sidebar_collapsed_mode = "hidden"
+
 [ui.sidebar.spaces]
 rows = [
     [
@@ -47,3 +53,5 @@ key = "prefix+r"
 type = "plugin_action"
 command = "persiyanov.reviewr.open"
 description = "Open code review sidebar"
+[theme.custom]
+active_row_bg = "#45475a"

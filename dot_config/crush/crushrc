@@ -1,4 +1,10 @@
 #!/usr/bin/env bash
+
+# Local secrets (untracked, chmod 600), e.g. PENPOT_TOKEN for the penpot MCP.
+if [ -f "$HOME/.crush_env" ]; then
+  source "$HOME/.crush_env"
+fi
+
 option metrics false
 
 # Clean commits: no 💘 banner, no attribution footer
@@ -12,6 +18,10 @@ option skill-path "$HOME/.config/crush/skills"
 
 mcp add chunk --type stdio --command chunk --args mcp --channel true
 
-mcp add figma --type http \
-  --url "https://mcp.figma.com/mcp/" \
-  --oauth true
+if [ -n "${PENPOT_TOKEN:-}" ]; then
+  mcp add penpot --type http \
+    --url "https://design.penpot.app/mcp/stream?userToken=${PENPOT_TOKEN}" \
+    --disabled true
+else
+  echo "penpot: PENPOT_TOKEN is unset, skipping the penpot MCP server (add it to ~/.crush_env)" >&2
+fi

@@ -106,6 +106,8 @@ if command -v herdr >/dev/null 2>&1; then
   herdr plugin install nikok6/herdr-mirror --yes
   herdr plugin install MrBogomips/herdr-tools/auto-tab-name --yes
   herdr plugin install MrBogomips/herdr-tools/space-herder --yes
+  herdr plugin install MattJColes/herdr-web-browser --yes
+  herdr plugin install yoelgal/terminal-browser/herdr-plugin --ref upstream-proposal --yes
 fi
 
 if command -v hunk >/dev/null 2>&1; then

@@ -83,7 +83,10 @@
 
       // Crush
       "hyper.charm.land",
-      "catwalk.charm.land"
+      "catwalk.charm.land",
+
+      // Penpot MCP
+      "design.penpot.app"
     ],
     // Every Unix socket under the home directory, e.g. Chunk's per-session
     // sockets in ~/.chunk/run/*.sock and Herdr's server socket.
