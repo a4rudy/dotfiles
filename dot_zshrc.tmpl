@@ -103,3 +103,8 @@ fi
 if [ -f "$HOME/.zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh" ]; then
   source "$HOME/.zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
 fi
+
+# Unity CLI
+if [ -f "$HOME/.unity/env" ]; then
+  . "$HOME/.unity/env"
+fi
